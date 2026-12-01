@@ -1,0 +1,143 @@
+@use "../../styles/variables" as *;
+
+.page {
+  min-height: 100dvh;
+  background-color: $color-bg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: $shadow-xs;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: $color-text-muted;
+  margin-bottom: 12px;
+  width: 100%;
+  max-width: 420px;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.iconBox {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background-color: $color-primary;
+  color: $color-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: $color-text-muted;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  input {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    background-color: $color-bg;
+    color: $color-text;
+    outline: none;
+
+    &:focus {
+      border-color: $color-primary;
+      background-color: $color-surface;
+    }
+  }
+}
+
+.errorBox {
+  background-color: $color-danger-bg;
+  color: $color-danger-text;
+  padding: 10px 14px;
+  border-radius: $radius-md;
+  font-size: 0.85rem;
+}
+
+.submitBtn {
+  height: 46px;
+  border-radius: $radius-md;
+  background-color: $color-primary;
+  color: $color-bg;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.switchText {
+  text-align: center;
+  font-size: 0.875rem;
+  color: $color-text-muted;
+
+  a {
+    color: $color-primary;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}

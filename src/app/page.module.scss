@@ -1,0 +1,220 @@
+@use "../styles/variables" as *;
+
+.page {
+  min-height: 100dvh;
+  background-color: $color-bg;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 40px;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.splitLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: 1fr 420px;
+    gap: 32px;
+  }
+}
+
+.introPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brandMark {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background-color: $color-primary;
+  color: $color-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: $color-text;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  color: $color-text-muted;
+  margin-top: 2px;
+}
+
+.introDesc {
+  font-size: 0.96rem;
+  color: $color-text;
+  line-height: 1.6;
+}
+
+.featureList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: $color-text-muted;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    svg {
+      color: $color-primary;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+  }
+}
+
+.authCard {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: $shadow-xs;
+}
+
+.tabSwitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background-color: $color-secondary;
+  padding: 4px;
+  border-radius: $radius-md;
+}
+
+.tabBtn {
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: $color-text-muted;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.tabBtnActive {
+  background-color: $color-primary;
+  color: $color-bg;
+
+  &:hover {
+    color: $color-bg;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  input {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: $radius-md;
+    border: 1px solid $color-border;
+    background-color: $color-bg;
+    color: $color-text;
+    font-size: 0.95rem;
+    outline: none;
+
+    &::placeholder {
+      color: $color-text-light;
+    }
+
+    &:focus {
+      border-color: $color-primary;
+      background-color: $color-surface;
+    }
+  }
+}
+
+.errorBox {
+  background-color: $color-danger-bg;
+  color: $color-danger-text;
+  padding: 10px 14px;
+  border-radius: $radius-md;
+  font-size: 0.85rem;
+}
+
+.primaryBtn {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: $radius-md;
+  background-color: $color-primary;
+  color: $color-bg;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.footerNote {
+  text-align: center;
+  font-size: 0.82rem;
+  color: $color-text-muted;
+}

@@ -1,0 +1,749 @@
+@use "../../styles/variables" as *;
+
+.page {
+  min-height: 100dvh;
+  background-color: $color-bg;
+  padding-bottom: 48px;
+}
+
+.topNav {
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.topNavInner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shopSwitcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.logoSmall {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: $color-primary;
+  color: $color-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.shopSelect {
+  height: 38px;
+  padding: 0 12px;
+  border-radius: $radius-sm;
+  border: 1px solid $color-border;
+  background-color: $color-bg;
+  color: $color-text;
+  font-weight: 600;
+  font-size: 0.92rem;
+  max-width: 220px;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggleOpenBtn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: $radius-pill;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.isOpen {
+  background-color: $color-ready-bg;
+  color: $color-ready-text;
+}
+
+.isClosed {
+  background-color: $color-danger-bg;
+  color: $color-danger-text;
+}
+
+.iconActionBtn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: $radius-sm;
+  background-color: $color-secondary;
+  color: $color-text;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &:hover {
+    background-color: $color-secondary-hover;
+  }
+}
+
+.tabBar {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.tabBtn {
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: $color-text-muted;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  &:hover {
+    color: $color-text;
+  }
+}
+
+.tabBtnActive {
+  color: $color-primary;
+  border-bottom-color: $color-primary;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panelHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $color-text;
+  }
+}
+
+.card {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: $color-text;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.primaryBtn {
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: $radius-sm;
+  background-color: $color-primary;
+  color: $color-bg;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-hover;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.secondaryBtn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: $radius-sm;
+  background-color: $color-secondary;
+  color: $color-text;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  &:hover:not(:disabled) {
+    background-color: $color-secondary-hover;
+  }
+}
+
+.dangerBtn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: $radius-sm;
+  background-color: $color-danger-bg;
+  color: $color-danger-text;
+  font-weight: 600;
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.successBtn {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: $radius-sm;
+  background-color: $color-ready-bg;
+  color: $color-ready-text;
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  padding: 7px 14px;
+  border-radius: $radius-pill;
+  background-color: $color-secondary;
+  color: $color-text;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.pillActive {
+  background-color: $color-primary;
+  color: $color-bg;
+}
+
+/* Order Cards */
+.orderGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.orderCard {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.orderCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.orderIdentity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.orderTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.orderCode {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.typeBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: $radius-pill;
+  background-color: $color-secondary;
+  color: $color-primary;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.statusBadge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+  white-space: nowrap;
+}
+
+.stPending {
+  background-color: $color-pending-bg;
+  color: $color-pending-text;
+}
+
+.stPreparing {
+  background-color: $color-preparing-bg;
+  color: $color-preparing-text;
+}
+
+.stReady {
+  background-color: $color-ready-bg;
+  color: $color-ready-text;
+}
+
+.stDone {
+  background-color: $color-secondary;
+  color: $color-text-muted;
+}
+
+.stCancelled {
+  background-color: $color-danger-bg;
+  color: $color-danger-text;
+}
+
+.orderMeta {
+  font-size: 0.82rem;
+  color: $color-text-muted;
+}
+
+.orderItems {
+  border-top: 1px solid $color-border;
+  border-bottom: 1px solid $color-border;
+  padding: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.orderItemRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.itemSubNote {
+  font-size: 0.78rem;
+  color: $color-text-muted;
+}
+
+.orderActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Forms & Grids */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+
+  @media (min-width: $bp-sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 9px 12px;
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+    background-color: $color-bg;
+    color: $color-text;
+    font-size: 0.9rem;
+    outline: none;
+
+    &:focus {
+      border-color: $color-primary;
+      background-color: $color-surface;
+    }
+  }
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.inlineForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  input {
+    flex: 1;
+    min-width: 160px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: $radius-sm;
+    border: 1px solid $color-border;
+    background-color: $color-bg;
+  }
+}
+
+/* List items */
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: $radius-pill;
+  background-color: $color-secondary;
+  color: $color-text;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.productList {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.productRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background-color: $color-bg;
+}
+
+.thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  background-color: $color-secondary;
+  color: $color-accent;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.productRowInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.productRowActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* QR Grid */
+.qrGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @media (min-width: $bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: $bp-lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.qrCard {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  break-inside: avoid;
+}
+
+.qrImage {
+  width: 180px;
+  height: 180px;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 8px;
+  background-color: #ffffff;
+}
+
+.qrLabel {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: $color-text;
+}
+
+.qrUrl {
+  font-size: 0.75rem;
+  color: $color-text-muted;
+  word-break: break-all;
+}
+
+/* Stats Grid */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.statCard {
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statLabel {
+  font-size: 0.8rem;
+  color: $color-text-muted;
+}
+
+.statValue {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $color-primary;
+}
+
+.emptyBox {
+  background-color: $color-surface;
+  border: 1px dashed $color-border-strong;
+  border-radius: $radius-lg;
+  padding: 36px 20px;
+  text-align: center;
+  color: $color-text-muted;
+  font-size: 0.92rem;
+}
+
+.alertSuccess {
+  background-color: $color-ready-bg;
+  color: $color-ready-text;
+  padding: 10px 14px;
+  border-radius: $radius-sm;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.alertError {
+  background-color: $color-danger-bg;
+  color: $color-danger-text;
+  padding: 10px 14px;
+  border-radius: $radius-sm;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.modeCardGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+
+  @media (min-width: $bp-sm) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.modeOption {
+  padding: 14px;
+  border-radius: $radius-md;
+  border: 2px solid $color-border;
+  background-color: $color-bg;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  strong {
+    color: $color-text;
+    font-size: 0.92rem;
+  }
+
+  span {
+    color: $color-text-muted;
+    font-size: 0.78rem;
+  }
+}
+
+.modeOptionActive {
+  border-color: $color-primary;
+  background-color: $color-secondary;
+}
+
+/* Custom Modern Minimal Image Upload */
+.uploadBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: $radius-md;
+  border: 1.5px dashed $color-border-strong;
+  background-color: $color-bg;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background-color: $color-secondary;
+    border-color: $color-primary;
+  }
+}
+
+.uploadInputHidden {
+  display: none;
+}
+
+.uploadIconWrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: $color-secondary;
+  color: $color-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.uploadTextWrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: $color-text;
+  }
+
+  span {
+    font-size: 0.76rem;
+    color: $color-text-muted;
+  }
+}
+
+.uploadPreviewCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: $radius-md;
+  border: 1px solid $color-border;
+  background-color: $color-bg;
+}
+
+.uploadPreviewLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.uploadPreviewActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}

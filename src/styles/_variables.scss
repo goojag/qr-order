@@ -1,0 +1,46 @@
+// Modern Minimal — Milo Brown & Cream Palette (Strictly NO Gradients)
+$color-primary: #79513A;
+$color-primary-hover: #64412E;
+$color-primary-active: #523525;
+
+$color-text: #503526;
+$color-text-muted: #8B7263;
+$color-text-light: #A99386;
+
+$color-accent: #D5B89C;
+$color-secondary: #F1E7DC;
+$color-secondary-hover: #E7D8C8;
+$color-bg: #FCFAF7;
+$color-surface: #FFFFFF;
+$color-border: #E8DDD1;
+$color-border-strong: #D5B89C;
+
+// Status tokens (flat, warm, accessible)
+$color-pending-text: #946326;
+$color-pending-bg: #FAF0DF;
+
+$color-preparing-text: #79513A;
+$color-preparing-bg: #F1E7DC;
+
+$color-ready-text: #2B6A45;
+$color-ready-bg: #E5F3EA;
+
+$color-danger-text: #A2392B;
+$color-danger-bg: #FBE9E7;
+
+// Radii
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 20px;
+$radius-pill: 9999px;
+
+// Shadows (subtle flat elevation)
+$shadow-xs: 0 1px 2px rgba(80, 53, 38, 0.05);
+$shadow-sm: 0 2px 8px rgba(80, 53, 38, 0.06);
+$shadow-md: 0 6px 20px rgba(80, 53, 38, 0.08);
+
+// Breakpoints (Mobile First)
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1200px;

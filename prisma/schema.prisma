@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderMode {
+  DINE_IN
+  TAKEAWAY
+  BOTH
+}
+
+enum OrderType {
+  DINE_IN
+  TAKEAWAY
+}
+
+enum OrderStatus {
+  PENDING
+  PREPARING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+model Owner {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  shops        Shop[]
+}
+
+model Shop {
+  id                 String        @id @default(cuid())
+  ownerId            String
+  owner              Owner         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name               String
+  subtitle           String?
+  code               String        @unique
+  logoUrl            String?       @db.Text
+  orderMode          OrderMode     @default(DINE_IN)
+  allowPreOrder      Boolean       @default(true)
+  isOpen             Boolean       @default(true)
+  queuePrefix        String        @default("Q")
+  currentQueueNumber Int           @default(0)
+  queueResetDate     String        @default("")
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  categories         Category[]
+  products           Product[]
+  tables             DiningTable[]
+  activeOrders       ActiveOrder[]
+
+  @@index([ownerId])
+}
+
+model Category {
+  id        String    @id @default(cuid())
+  shopId    String
+  shop      Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  name      String
+  sortOrder Int       @default(0)
+  createdAt DateTime  @default(now())
+  products  Product[]
+
+  @@index([shopId])
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  shopId      String
+  shop        Shop      @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  name        String
+  description String?
+  price       Float
+  imageUrl    String?   @db.Text
+  isAvailable Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([shopId])
+  @@index([categoryId])
+}
+
+model DiningTable {
+  id          String   @id @default(cuid())
+  shopId      String
+  shop        Shop     @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  tableNumber String
+  label       String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  @@unique([shopId, tableNumber])
+  @@index([shopId])
+}
+
+model ActiveOrder {
+  id              String            @id @default(cuid())
+  shopId          String
+  shop            Shop              @relation(fields: [shopId], references: [id], onDelete: Cascade)
+  orderCode       String
+  orderType       OrderType
+  tableNumber     String?
+  queueNumber     String?
+  // Temporary nickname for takeaway orders only; never persisted to history/IndexedDB and purged on completion
+  customerName    String?
+  // Optional scheduled pickup time (HH:mm) for takeaway pre-orders; null means ASAP
+  pickupTime      String?
+  note            String?
+  status          OrderStatus       @default(PENDING)
+  totalAmount     Float
+  calledAt        DateTime?
+  archivedToLocal Boolean           @default(false)
+  customerEnded   Boolean           @default(false)
+  completedAt     DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  items           ActiveOrderItem[]
+
+  @@index([shopId, status])
+  @@index([shopId, createdAt])
+}
+
+model ActiveOrderItem {
+  id          String      @id @default(cuid())
+  orderId     String
+  order       ActiveOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  productName String
+  unitPrice   Float
+  quantity    Int
+  note        String?
+
+  @@index([orderId])
+}
