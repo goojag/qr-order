@@ -1,0 +1,163 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.brand {
+  margin-bottom: $space-5;
+}
+
+.mascotWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: $space-5;
+}
+
+.mascot {
+  display: block;
+  width: 9.5rem;
+  height: 9.5rem;
+
+  @include respond-to(sm) {
+    width: 11rem;
+    height: 11rem;
+  }
+}
+
+.status {
+  margin-bottom: $space-4;
+}
+
+.heading {
+  font-size: 2rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  color: $color-text-primary;
+  margin-bottom: $space-4;
+
+  @include respond-to(sm) {
+    font-size: 2.75rem;
+  }
+}
+
+.description {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: $color-text-secondary;
+  max-width: 30rem;
+  margin-bottom: $space-6;
+
+  @include respond-to(sm) {
+    font-size: 1rem;
+  }
+}
+
+.line {
+  display: inline;
+}
+
+.progressWrap {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.runnerLane {
+  position: relative;
+  width: 100%;
+  height: 2.75rem;
+  margin-bottom: 0.125rem;
+}
+
+.runnerPosition {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  transform: translateX(-50%);
+  animation: runnerLoop 7.5s linear 2.8s infinite both;
+}
+
+.runner {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.progressTrack {
+  width: 100%;
+  height: 0.625rem;
+  background-color: $color-progress-track;
+  overflow: hidden;
+}
+
+.progressFill {
+  width: var(--progress, 70%);
+  height: 100%;
+  background-color: $color-progress-fill;
+  transform-origin: left center;
+  will-change: transform;
+  animation: progressFillLoad 2.8s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+
+@keyframes progressFillLoad {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes runnerLoop {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  6% {
+    opacity: 1;
+  }
+  82% {
+    left: var(--progress, 70%);
+    opacity: 1;
+  }
+  94% {
+    left: calc(var(--progress, 70%) + 7%);
+    opacity: 0;
+  }
+  100% {
+    left: 0%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .runnerPosition {
+    animation: none;
+    opacity: 1;
+    left: var(--progress, 70%);
+  }
+}
+
+.progressScale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: $space-2;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $color-text-secondary;
+  letter-spacing: 0.04em;
+}

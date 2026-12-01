@@ -1,0 +1,32 @@
+@use './styles/variables' as *;
+@use './styles/mixins' as *;
+
+.page {
+  min-height: 100dvh;
+  color: $color-text-primary;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  background-color: $color-bg;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: $space-12 $space-5;
+
+  @include respond-to(sm) {
+    padding: $space-16 $space-6;
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: $container-max-width;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

@@ -1,0 +1,36 @@
+@use "../../../styles/variables" as theme;
+
+$color-bg: theme.$color-bg;
+$color-text-primary: theme.$color-text;
+$color-text-secondary: theme.$color-text-muted;
+$color-progress-track: theme.$color-secondary;
+$color-progress-fill: theme.$color-primary;
+$color-brand-blue: theme.$color-primary;
+// Spacing
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.25rem;
+$space-6: 1.5rem;
+$space-8: 2rem;
+$space-10: 2.5rem;
+$space-12: 3rem;
+$space-16: 4rem;
+
+// Radii
+$radius-sm: 0.5rem;
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+$radius-full: 9999px;
+
+// Layout
+$container-max-width: 44rem;
+
+// Breakpoints (Mobile-first)
+$bp-sm: 640px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+
+// Transitions (subtle, non-distracting)
+$transition-fast: 150ms ease;

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+  <style>
+    .left-arm {
+      transform-origin: 62px 138px;
+      animation: wave 1.8s ease-in-out infinite;
+    }
+    .right-arm {
+      transform-origin: 138px 138px;
+      animation: tinker 2.4s ease-in-out infinite;
+    }
+    .eyes {
+      transform-origin: 100px 94px;
+      animation: blink 4.5s ease-in-out infinite;
+    }
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-14deg); }
+      50% { transform: rotate(6deg); }
+      75% { transform: rotate(-10deg); }
+    }
+    @keyframes tinker {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-8deg); }
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .left-arm, .right-arm, .eyes {
+        animation: none;
+      }
+    }
+  </style>
+
+  <!-- Antenna / Helmet top ridge -->
+  <rect x="92" y="24" width="16" height="10" rx="5" fill="#ea580c" />
+
+  <!-- Construction Hard Hat (Orange) -->
+  <path d="M56 64 C56 40 74 28 100 28 C126 28 144 40 144 64 Z" fill="#f97316" />
+  <path d="M95 28 H105 V62 H95 Z" fill="#fb923c" />
+  <!-- Helmet Brim -->
+  <rect x="46" y="60" width="108" height="10" rx="5" fill="#ea580c" />
+
+  <!-- Ears / Side Bolts -->
+  <rect x="46" y="84" width="10" height="20" rx="5" fill="#71717a" />
+  <rect x="144" y="84" width="10" height="20" rx="5" fill="#71717a" />
+
+  <!-- Robot Head -->
+  <rect x="54" y="68" width="92" height="54" rx="18" fill="#e4e4e7" />
+  <!-- Visor Screen -->
+  <rect x="64" y="78" width="72" height="34" rx="11" fill="#18181b" />
+  <!-- Expressive Blue Eyes -->
+  <g class="eyes">
+    <circle cx="84" cy="94" r="6" fill="#3b82f6" />
+    <circle cx="86" cy="92" r="2" fill="#93c5fd" />
+    <circle cx="116" cy="94" r="6" fill="#3b82f6" />
+    <circle cx="118" cy="92" r="2" fill="#93c5fd" />
+  </g>
+  <!-- Friendly Smile -->
+  <path d="M93 102 Q100 107 107 102" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Neck -->
+  <rect x="88" y="122" width="24" height="8" rx="3" fill="#71717a" />
+
+  <!-- Left Arm (Waving up) -->
+  <g class="left-arm">
+    <path d="M62 138 C46 136 38 124 38 110" stroke="#a1a1aa" stroke-width="11" stroke-linecap="round" />
+    <circle cx="38" cy="107" r="7" fill="#e4e4e7" />
+  </g>
+
+  <!-- Right Arm (Holding tiny wrench) -->
+  <g class="right-arm">
+    <path d="M138 138 C152 140 158 148 158 158" stroke="#a1a1aa" stroke-width="11" stroke-linecap="round" />
+    <!-- Minimal Wrench -->
+    <g transform="translate(158 156) rotate(-30)">
+      <rect x="-3" y="-22" width="6" height="24" rx="3" fill="#94a3b8" />
+      <path d="M-8 -24 A8 8 0 1 1 8 -24 L4 -20 L-4 -20 Z" fill="#94a3b8" />
+      <rect x="-3" y="-30" width="6" height="8" fill="#18181b" />
+    </g>
+    <circle cx="158" cy="158" r="7" fill="#e4e4e7" />
+  </g>
+
+  <!-- Body -->
+  <rect x="64" y="128" width="72" height="44" rx="14" fill="#e4e4e7" />
+  <!-- Chest Badge -->
+  <rect x="76" y="138" width="48" height="24" rx="7" fill="#27272a" />
+  <text
+    x="100"
+    y="155"
+    text-anchor="middle"
+    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="15"
+    font-weight="800"
+    letter-spacing="-0.5"
+  >
+    <tspan fill="#3b82f6">2</tspan><tspan fill="#e4e4e7">u</tspan>
+  </text>
+
+  <!-- Feet -->
+  <rect x="74" y="172" width="18" height="12" rx="6" fill="#52525b" />
+  <rect x="108" y="172" width="18" height="12" rx="6" fill="#52525b" />
+</svg>

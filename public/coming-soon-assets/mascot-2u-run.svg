@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+  <style>
+    .body-group {
+      transform-origin: 100px 130px;
+      animation: walkBob 0.375s ease-in-out infinite;
+    }
+    .leg-front {
+      transform-origin: 100px 152px;
+      animation: legSwingFront 0.75s ease-in-out infinite;
+    }
+    .leg-back {
+      transform-origin: 100px 152px;
+      animation: legSwingBack 0.75s ease-in-out infinite;
+    }
+    .arm-front {
+      transform-origin: 100px 124px;
+      animation: armSwingFront 0.75s ease-in-out infinite;
+    }
+    .arm-back {
+      transform-origin: 100px 124px;
+      animation: armSwingBack 0.75s ease-in-out infinite;
+    }
+    @keyframes walkBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes legSwingFront {
+      0%, 100% { transform: rotate(-22deg); }
+      50% { transform: rotate(22deg); }
+    }
+    @keyframes legSwingBack {
+      0%, 100% { transform: rotate(22deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    @keyframes armSwingFront {
+      0%, 100% { transform: rotate(20deg); }
+      50% { transform: rotate(-20deg); }
+    }
+    @keyframes armSwingBack {
+      0%, 100% { transform: rotate(-20deg); }
+      50% { transform: rotate(20deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .body-group, .leg-front, .leg-back, .arm-front, .arm-back {
+        animation: none;
+      }
+    }
+  </style>
+
+  <g class="body-group">
+    <!-- Back Arm (straight down at rest) -->
+    <g class="arm-back">
+      <path d="M100 124 L100 144" stroke="#71717a" stroke-width="11" stroke-linecap="round" />
+      <circle cx="100" cy="147" r="6.5" fill="#a1a1aa" />
+    </g>
+
+    <!-- Back Leg (straight down at rest, shoe facing right) -->
+    <g class="leg-back">
+      <path d="M100 152 L100 178" stroke="#52525b" stroke-width="12" stroke-linecap="round" />
+      <rect x="94" y="174" width="22" height="10" rx="5" fill="#52525b" />
+    </g>
+
+    <!-- Body (Side Profile) -->
+    <rect x="74" y="112" width="54" height="44" rx="14" fill="#e4e4e7" />
+    <!-- Side Panel / Badge -->
+    <rect x="86" y="122" width="32" height="22" rx="6" fill="#27272a" />
+    <text
+      x="102"
+      y="138"
+      text-anchor="middle"
+      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+      font-size="13"
+      font-weight="800"
+      letter-spacing="-0.5"
+    >
+      <tspan fill="#3b82f6">2</tspan><tspan fill="#e4e4e7">u</tspan>
+    </text>
+
+    <!-- Neck -->
+    <rect x="92" y="104" width="20" height="10" rx="3" fill="#71717a" />
+
+    <!-- Head (Side Profile facing right) -->
+    <rect x="68" y="54" width="70" height="52" rx="18" fill="#e4e4e7" />
+    <!-- Side Ear Bolt -->
+    <circle cx="88" cy="80" r="8" fill="#71717a" />
+    <circle cx="88" cy="80" r="3.5" fill="#a1a1aa" />
+    <!-- Visor on Right Side -->
+    <rect x="108" y="64" width="30" height="32" rx="10" fill="#18181b" />
+    <!-- Glowing Blue Eye Looking Right -->
+    <circle cx="126" cy="79" r="6" fill="#3b82f6" />
+    <circle cx="128" cy="77" r="2" fill="#93c5fd" />
+    <!-- Smile -->
+    <path d="M122 89 Q128 92 133 88" stroke="#3b82f6" stroke-width="2.3" stroke-linecap="round" />
+
+    <!-- Hard Hat (Side Profile with brim pointing right) -->
+    <rect x="96" y="18" width="14" height="9" rx="4.5" fill="#ea580c" />
+    <path d="M66 56 C66 34 82 22 104 22 C126 22 140 34 140 56 Z" fill="#f97316" />
+    <path d="M99 22 H108 V54 H99 Z" fill="#fb923c" />
+    <!-- Brim extending forward to the right -->
+    <rect x="62" y="52" width="92" height="10" rx="5" fill="#ea580c" />
+
+    <!-- Front Leg (straight down at rest, shoe facing right) -->
+    <g class="leg-front">
+      <path d="M100 152 L100 178" stroke="#71717a" stroke-width="12" stroke-linecap="round" />
+      <rect x="94" y="174" width="22" height="10" rx="5" fill="#71717a" />
+    </g>
+
+    <!-- Front Arm (straight down at rest) -->
+    <g class="arm-front">
+      <path d="M100 124 L100 144" stroke="#a1a1aa" stroke-width="11" stroke-linecap="round" />
+      <circle cx="100" cy="147" r="6.5" fill="#e4e4e7" />
+    </g>
+  </g>
+</svg>
