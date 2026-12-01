@@ -20,5 +20,5 @@ jobs:
             set -e
             cd ~/qr-order
             git pull origin main
-            docker compose --profile https up -d --build
+            COMING_SOON=true docker compose --profile https up -d --build
             docker image prune -f
