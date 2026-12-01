@@ -29,8 +29,28 @@ services:
     environment:
       DATABASE_URL: "postgresql://postgres:postgrespassword@postgres:5432/qr_order?schema=public"
       AUTH_SECRET: "${AUTH_SECRET:-qr-order-change-this-secret-in-production}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-false}"
     ports:
       - "3000:3000"
 
+  caddy:
+    image: caddy:2-alpine
+    container_name: qr-order-caddy
+    profiles: ["https"]
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      DOMAIN: "${DOMAIN}"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
 volumes:
   pgdata:
+  caddy_data:
+  caddy_config:
